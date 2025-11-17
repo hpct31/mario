@@ -1,19 +1,17 @@
 #include <stdio.h>
 
+void space(int n);
+void hash(int n);
+
 int main(void)
 {
-    // Declare an array to store the input
     char input[100];
-
-    // Declare an integer to store the parsed input
     int height;
 
-    // Prompt the user for the height until getting a valid input
+    // Prompt until valid height
     while (1)
     {
         printf("Height (1-8): ");
-
-        // Read the input
         fgets(input, sizeof(input), stdin);
 
         // Try to parse an integer from the input
@@ -29,36 +27,31 @@ int main(void)
         printf("Invalid input. Please enter an integer between 1 and 8.\n");
     }
 
-    printf("Height is %d.\n", height);
-
+    // Print the pyramid
     for (int i = 0; i < height; i++)
     {
-        // Print spaces
-        for (int j = 0; j < height - i - 1; j++)
-        {
-            printf(" ");
-        } 
-
-        // Print left hashes
-        for (int k = 0; k < i + 1; k++)
-        {
-            printf("#");
-        }
-
-        // Print gap
-        for (int l = 0; l < 2; l++)
-        {
-            printf(" ");
-        }
-
-        // Print right hashes
-        for (int m = 0; m < i + 1; m++)
-        {
-            printf("#");
-        }
-
+        space(height - i - 1);   // left padding
+        hash(i + 1);             // left blocks
+        space(2);                // gap
+        hash(i + 1);             // right blocks
         printf("\n");
     }
 
     return 0;
+}
+
+void space(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        putchar(' ');
+    }
+}
+
+void hash(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        putchar('#');
+    }
 }
